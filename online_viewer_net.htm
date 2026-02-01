@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>SYSTEM ACCESS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff9c;
+    font-family:'Cairo', monospace;
+    overflow:hidden;
+}
+
+/* وميض رعب */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(255,0,0,.05);
+    animation:flicker 3s infinite;
+    pointer-events:none;
+}
+@keyframes flicker{
+    0%,100%{opacity:.2}
+    50%{opacity:.6}
+}
+
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    width:90%;
+    max-width:420px;
+    border:2px solid #00ff9c;
+    padding:25px;
+    text-align:center;
+    background:rgba(0,0,0,.9);
+    box-shadow:0 0 40px #00ff9c;
+}
+
+.hidden{display:none}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:black;
+    border:1px solid #00ff9c;
+    color:#00ff9c;
+    text-align:center;
+    font-size:18px;
+    letter-spacing:5px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    background:black;
+    color:#00ff9c;
+    border:1px solid #00ff9c;
+    cursor:pointer;
+}
+button:hover{background:#00ff9c;color:black}
+
+#error{
+    color:red;
+    margin-top:10px;
+    animation:shake .3s infinite;
+}
+@keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-3px)}
+    50%{transform:translateX(3px)}
+    75%{transform:translateX(-3px)}
+    100%{transform:translateX(0)}
+}
+
+/* قلوب */
+.heart{
+    position:absolute;
+    top:-10px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);opacity:0}
+}
+
+/* شاشة النهاية */
+#finalMessage{
+    text-align:center;
+    color:red;
+    font-size:32px;
+}
+#finalMessage span{
+    font-size:100px;
+    display:block;
+    margin-bottom:20px;
+}
+
+/* شاشة TAHA */
+#taha img{
+    width:100%;
+    max-width:350px;
+    border-radius:10px;
+    box-shadow:0 0 30px red;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة كلمة المرور -->
+<div class="screen" id="login">
+    <div class="box">
+        <h2>🔒 دخول محمي</h2>
+        <p>أدخل كلمة المرور</p>
+        <input type="password" id="password" placeholder="••••">
+        <button onclick="check()">دخول</button>
+        <div id="error"></div>
+    </div>
+</div>
+
+<!-- مسار 1478 -->
+<div class="screen hidden" id="intro">
+    <div class="box">
+        <h2>⚠️ تم التعرف عليك</h2>
+        <p>
+            نوهيلة…  
+            <br>
+            <b>BATMANA ديالي 🦇🖤</b>
+            <br><br>
+            القلب استشعر حضورك 💔
+        </p>
+        <button onclick="start()">متابعة</button>
+    </div>
+</div>
+
+<div class="screen hidden" id="story">
+    <div class="box">
+        <h3>🩸 تحليل المشاعر...</h3>
+        <div id="text"></div>
+    </div>
+</div>
+
+<div class="screen hidden" id="final">
+    <div id="finalMessage">
+        <span>💀</span>
+        تم اختراقك  
+        <br>
+        🎂 عيد ميلاد سعيد لنهيلة التي أصبحت عمرها 14 سنة
+    </div>
+</div>
+
+<!-- مسار 1234 -->
+<div class="screen hidden" id="taha">
+    <div class="box">
+        <img src="https://i.imgur.com/8ZQZQZQ.png">
+        <p style="color:red;font-size:22px;margin-top:20px">
+            💀 تم اختراقك
+            <br>
+            تعال خد معلوماتك من عند <b>TAHA</b>
+        </p>
+    </div>
+</div>
+
+<script>
+function check(){
+    const v=document.getElementById("password").value;
+    const e=document.getElementById("error");
+
+    if(v==="1478"){
+        login.classList.add("hidden");
+        intro.classList.remove("hidden");
+    }
+    else if(v==="1234"){
+        login.classList.add("hidden");
+        taha.classList.remove("hidden");
+    }
+    else{
+        e.innerText="❌ كلمة المرور غير صحيحة";
+        navigator.vibrate?.(200);
+    }
+}
+
+function start(){
+    intro.classList.add("hidden");
+    story.classList.remove("hidden");
+    typeWriter();
+}
+
+const message=`
+✔ تم الاختراق بنجاح
+
+الاسم: نوهيلة
+اللقب: BATMANA ديالي 🦇
+الحالة: خطيرة على القلب 🖤
+
+خوف… حب… شوق
+كلها نشطة الآن
+
+أنتِ خلل جميل في النظام
+لا يمكن حذفه…
+`;
+
+let i=0;
+function typeWriter(){
+    if(i<message.length){
+        text.innerHTML+=message.charAt(i);
+        i++;
+        setTimeout(typeWriter,45);
+    }else{
+        setTimeout(()=>{
+            story.classList.add("hidden");
+            final.classList.remove("hidden");
+        },1500);
+    }
+}
+
+/* قلوب ودم */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=Math.random()>.5?"💖":"🩸";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+16+"px";
+    h.style.animationDuration="6s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},180);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
